@@ -11,7 +11,8 @@ HEIGHT = 600
 vegetables = []
 num_vegetables = 10
 message = "Collect the Vegetables!"
-score = 0
+collected = 0
+next_vegetable = 0
 
 farmer = Actor("cartoon_farmer")
 farmer.pos = (600,300)
@@ -34,12 +35,36 @@ for x in places:
     print(x)"""
 
 def draw():
+    global message
+
     screen.blit("cartoon_grass",(0,0))
 
     farmer.draw()
 
+    num = 1
     for i in vegetables:
         i.draw()
+        screen.draw.text(str(num),(i.x ,i.y+20),color="black")
+        num += 1
+    
+    if collected == num_vegetables:
+        message = "You collected all vegetables!"
+        
+    screen.draw.text(message,center = (WIDTH/3,50),color = "black",fontsize = 40)
+    screen.draw.text(f"Vegetables Collected: {collected}",topright = (1100,40),color = "black",fontsize = 40)
+
+
+def on_mouse_move(pos):
+    farmer.pos = pos
+
+def on_mouse_down(pos):
+    global collected,next_vegetable
+
+    if next_vegetable < num_vegetables:
+        if vegetables[next_vegetable].collidepoint(pos):
+            collected += 1
+            vegetables[next_vegetable].pos = 2000,2000
+            next_vegetable += 1    
 
 
 
